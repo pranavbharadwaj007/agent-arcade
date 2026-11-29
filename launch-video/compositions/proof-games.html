@@ -1,0 +1,153 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #070913;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pg-panel {
+      position: absolute;
+      width: 1460px;
+      height: 820px;
+      border-radius: 28px;
+      background: #0d1224;
+      border: 2px solid rgba(148, 163, 184, 0.22);
+      padding: 48px 60px;
+      display: grid;
+      grid-template-columns: 1fr 560px;
+      align-items: center;
+      gap: 48px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+    }
+    .pg-tag {
+      width: fit-content;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      color: #67e8f9;
+    }
+    .pg-h2 { font-size: 64px; font-weight: 800; letter-spacing: -0.025em; margin: 18px 0 12px; }
+    .pg-p { font-size: 32px; color: #cbd5e1; line-height: 1.4; }
+    .maze-board {
+      display: grid;
+      grid-template-columns: repeat(4, 118px);
+      gap: 14px;
+      padding: 24px;
+      border-radius: 22px;
+      background: #070913;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .mcell {
+      width: 118px;
+      height: 118px;
+      border-radius: 16px;
+      background: #131a33;
+      border: 2px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', Menlo, monospace;
+      font-size: 32px;
+      font-weight: 800;
+    }
+    .mcell.path {
+      background: rgba(139, 92, 246, 0.28);
+      border-color: #8b5cf6;
+      color: #ede9fe;
+    }
+    .mcell.goal {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+    .snake-board {
+      width: 540px;
+      height: 540px;
+      border-radius: 22px;
+      background: #050711;
+      border: 2px solid rgba(6, 182, 212, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .snake-seg {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #8b5cf6;
+    }
+    .snake-orb {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #06b6d4;
+      left: 390px;
+      top: 230px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="proof-games" data-width="1920" data-height="1080">
+    <div id="pg-maze" class="pg-panel clip" data-start="0" data-duration="3">
+      <div>
+        <div class="pg-tag">Brain Training</div>
+        <h2 class="pg-h2">Math Maze</h2>
+        <p class="pg-p">Trace the path to 24.</p>
+      </div>
+      <div class="maze-board">
+        <div class="mcell path">7</div>
+        <div id="mz-2" class="mcell path">+5</div>
+        <div class="mcell">−3</div>
+        <div class="mcell">+8</div>
+        <div class="mcell">×3</div>
+        <div id="mz-3" class="mcell path">×2</div>
+        <div class="mcell">+4</div>
+        <div class="mcell">−2</div>
+        <div class="mcell">+6</div>
+        <div class="mcell">−1</div>
+        <div class="mcell">×2</div>
+        <div class="mcell">+9</div>
+        <div class="mcell">−5</div>
+        <div class="mcell">+2</div>
+        <div class="mcell">+3</div>
+        <div id="mz-goal" class="mcell goal">24</div>
+      </div>
+    </div>
+
+    <div id="pg-snake" class="pg-panel clip" data-start="2.7" data-duration="3.3">
+      <div>
+        <div class="pg-tag" style="background: rgba(139, 92, 246, 0.18); border-color: #8b5cf6; color: #ddd6fe;">Arcade Mode</div>
+        <h2 class="pg-h2">Neon Snake</h2>
+        <p class="pg-p">Auto-pauses when AI finishes.</p>
+      </div>
+      <div class="snake-board">
+        <div id="sn-orb" class="snake-orb"></div>
+        <div id="sn-head" class="snake-seg" style="background: #a78bfa; left: 230px; top: 230px;"></div>
+        <div id="sn-b1" class="snake-seg" style="left: 190px; top: 230px;"></div>
+        <div id="sn-b2" class="snake-seg" style="left: 150px; top: 230px;"></div>
+        <div id="sn-b3" class="snake-seg" style="left: 110px; top: 230px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#pg-maze', { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, 0);
+    tl.fromTo('#mz-goal', { scale: 0.9 }, { scale: 1.08, duration: 0.35, ease: 'back.out(1.6)' }, 1.2);
+    tl.fromTo('#pg-snake', { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 2.7);
+    tl.fromTo(['#sn-head', '#sn-b1', '#sn-b2', '#sn-b3'], { x: 0 }, { x: 140, duration: 2.3, ease: 'none' }, 3.1);
+    tl.fromTo('#sn-orb', { scale: 1, opacity: 1 }, { scale: 1.5, opacity: 0, duration: 0.25 }, 5.4);
+    window.__timelines['proof-games'] = tl;
+  </script>
+</template>

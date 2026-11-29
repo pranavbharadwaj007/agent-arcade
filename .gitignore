@@ -1,0 +1,6 @@
+node_modules/
+webview-ui/dist/
+extension/out/
+launch-video/.hyperframes/
+.DS_Store
+*.log

@@ -1,0 +1,171 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0d1117;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #e6edf3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hook-ide {
+      width: 1740px;
+      height: 940px;
+      background: #0d1117;
+      border: 2px solid #30363d;
+      border-radius: 20px;
+      display: grid;
+      grid-template-rows: 52px 1fr 44px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+    }
+    .ide-titlebar {
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      gap: 10px;
+      font-size: 28px;
+      color: #8b949e;
+      font-weight: 600;
+    }
+    .dot { width: 14px; height: 14px; border-radius: 50%; }
+    .dot.r { background: #ff5f56; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #27c93f; }
+    .ide-body {
+      display: grid;
+      grid-template-columns: 1fr 580px;
+    }
+    .ide-code {
+      padding: 36px 44px;
+      font-family: 'JetBrains Mono', Menlo, monospace;
+      font-size: 28px;
+      line-height: 1.75;
+      color: #94a3b8;
+      border-right: 1px solid #30363d;
+    }
+    .kw { color: #ff7b72; }
+    .fn { color: #d2a8ff; }
+    .str { color: #a5d6ff; }
+    .ide-chat {
+      background: #161b22;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .chat-header {
+      font-size: 28px;
+      font-weight: 700;
+      color: #f0f6fc;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #30363d;
+    }
+    .chat-prompt {
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 14px;
+      padding: 20px 22px;
+      font-size: 28px;
+      line-height: 1.45;
+      color: #f0f6fc;
+      margin-top: 24px;
+    }
+    .chat-thinking {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      font-size: 28px;
+      font-weight: 700;
+      color: #67e8f9;
+    }
+    #hook-spinner {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 3px solid rgba(103, 232, 249, 0.25);
+      border-top-color: #67e8f9;
+    }
+    .ide-statusbar {
+      background: #161b22;
+      border-top: 1px solid #30363d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 28px;
+      color: #8b949e;
+    }
+    #hook-arcade-pill {
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.22);
+      border: 1px solid #8b5cf6;
+      color: #ddd6fe;
+      font-weight: 700;
+    }
+    #hook-cursor {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      pointer-events: none;
+      z-index: 20;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hook-ide" class="clip" data-start="0" data-duration="3">
+      <div class="ide-titlebar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span style="margin-left: 14px;">authMiddleware.ts — zyperlink-project</span>
+      </div>
+      <div class="ide-body">
+        <div class="ide-code">
+          <div><span class="kw">export async function</span> <span class="fn">verifySession</span>(req: Request) {</div>
+          <div>&nbsp;&nbsp;<span class="kw">const</span> token = req.headers.get(<span class="str">'authorization'</span>);</div>
+          <div>&nbsp;&nbsp;<span class="kw">if</span> (!token) <span class="kw">throw new</span> Error(<span class="str">'Missing token'</span>);</div>
+          <div>&nbsp;&nbsp;<span class="kw">return</span> decodeJwt(token);</div>
+          <div>}</div>
+        </div>
+        <div class="ide-chat">
+          <div>
+            <div class="chat-header">Copilot Agent</div>
+            <div class="chat-prompt">Refactor auth middleware &amp; generate full integration tests</div>
+            <div id="hook-thinking" class="chat-thinking">
+              <div id="hook-spinner"></div>
+              <span>Agent thinking…</span>
+            </div>
+          </div>
+          <div style="font-size: 28px; color: #94a3b8;">Wait: ~45s</div>
+        </div>
+      </div>
+      <div class="ide-statusbar">
+        <span>main* · TypeScript</span>
+        <span id="hook-arcade-pill">Agent Arcade · Auto-Pop Ready</span>
+      </div>
+    </div>
+
+    <svg id="hook-cursor" class="clip" data-start="0.1" data-duration="2.8" viewBox="0 0 32 32" fill="none">
+      <path d="M6 3L25 16L15 18L11 28L6 3Z" fill="#ffffff" stroke="#070913" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#hook-ide', { scale: 0.96, opacity: 0.85 }, { scale: 1, opacity: 1, duration: 0.45, ease: 'power3.out' }, 0);
+    tl.fromTo('#hook-cursor', { x: 1680, y: 880, opacity: 0 }, { x: 1460, y: 310, opacity: 1, duration: 0.55, ease: 'power2.out' }, 0.1);
+    tl.fromTo('#hook-thinking', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 0.65);
+    tl.fromTo('#hook-spinner', { rotation: 0 }, { rotation: 720, duration: 2.3, ease: 'none' }, 0.65);
+    tl.fromTo('#hook-arcade-pill', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'back.out(1.6)' }, 1.6);
+    window.__timelines['hook'] = tl;
+  </script>
+</template>

@@ -1,0 +1,373 @@
+/* Matiks-inspired Brain Mode & Arcade Game Boards */
+
+.brain-arena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 0;
+}
+
+.timer-track {
+  width: 100%;
+  max-width: 520px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  transition: width 0.2s linear;
+}
+
+.timer-fill.low {
+  background: linear-gradient(90deg, var(--accent-rose), var(--accent-amber));
+}
+
+/* Speed Math Duel */
+.duel-prompt-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 28px 22px;
+  border-radius: var(--radius-xl);
+  background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.18), rgba(13, 18, 36, 0.96));
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.duel-prompt-card.correct {
+  border-color: var(--accent-emerald);
+}
+
+.duel-prompt-card.wrong {
+  border-color: var(--accent-rose);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .duel-prompt-card.wrong {
+    animation: shake-x 0.28s ease;
+  }
+}
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.duel-equation {
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.duel-answer-box {
+  min-width: 170px;
+  min-height: 52px;
+  padding: 8px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: rgba(7, 9, 19, 0.85);
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--accent-cyan);
+  display: grid;
+  place-items: center;
+}
+
+.numpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 74px);
+  gap: 8px;
+}
+
+.numpad-btn {
+  height: 50px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  transition: background-color 0.12s, transform 0.1s, border-color 0.12s;
+}
+
+.numpad-btn:hover {
+  background: #1c2547;
+  border-color: var(--border-strong);
+}
+
+.numpad-btn:active {
+  transform: scale(0.95);
+}
+
+.numpad-btn.submit {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+  border-color: rgba(139, 92, 246, 0.5);
+  color: #fff;
+}
+
+.combo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+/* Math Maze */
+.maze-grid {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: rgba(7, 9, 19, 0.8);
+  border: 1px solid var(--border-subtle);
+}
+
+.maze-cell {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: transform 0.12s, border-color 0.15s, background-color 0.15s;
+}
+
+.maze-cell.visited {
+  background: rgba(139, 92, 246, 0.24);
+  border-color: var(--accent-purple);
+  color: #e9d5ff;
+}
+
+.maze-cell.current {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  border-color: #fff;
+  color: #fff;
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.maze-cell.reachable {
+  border-color: rgba(6, 182, 212, 0.55);
+  background: rgba(6, 182, 212, 0.12);
+}
+
+.maze-cell.reachable:hover {
+  transform: scale(1.04);
+}
+
+.maze-cell.goal {
+  border-style: dashed;
+  border-color: var(--accent-emerald);
+}
+
+.maze-cell-sub {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+/* Cross Math Grid */
+.crossmath-board {
+  display: grid;
+  grid-template-columns: repeat(5, 58px);
+  gap: 7px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: rgba(7, 9, 19, 0.82);
+  border: 1px solid var(--border-subtle);
+}
+
+.cm-cell {
+  width: 58px;
+  height: 58px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.cm-cell.op {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.cm-cell.fixed {
+  background: rgba(30, 41, 59, 0.75);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.cm-cell.slot {
+  background: var(--bg-elevated);
+  border: 1.5px dashed rgba(6, 182, 212, 0.5);
+  color: var(--accent-cyan);
+}
+
+.cm-cell.slot.selected {
+  border-style: solid;
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.35);
+}
+
+.cm-cell.slot.solved {
+  border-style: solid;
+  border-color: var(--accent-emerald);
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+.cm-cell.void {
+  background: transparent;
+}
+
+.tile-bank {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.bank-tile {
+  min-width: 52px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.bank-tile:hover:not(:disabled) {
+  border-color: var(--accent-cyan);
+  background: #1c2649;
+}
+
+.bank-tile:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Mindsnap Matrix */
+.mindsnap-grid {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: rgba(7, 9, 19, 0.85);
+  border: 1px solid var(--border-subtle);
+}
+
+.ms-cell {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+}
+
+.ms-cell.lit {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  border-color: #e0f2fe;
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.ms-cell.picked {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: var(--accent-emerald);
+}
+
+.ms-cell.miss {
+  background: rgba(244, 63, 94, 0.28);
+  border-color: var(--accent-rose);
+}
+
+/* 2048 Neon */
+.grid-2048 {
+  display: grid;
+  grid-template-columns: repeat(4, 72px);
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: rgba(7, 9, 19, 0.88);
+  border: 1px solid var(--border-strong);
+}
+
+.tile-2048 {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 1.25rem;
+  background: rgba(30, 41, 59, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.tile-2048[data-v='2'] { background: rgba(59, 130, 246, 0.2); color: #bfdbfe; border-color: rgba(59, 130, 246, 0.35); }
+.tile-2048[data-v='4'] { background: rgba(6, 182, 212, 0.24); color: #a5f3fc; border-color: rgba(6, 182, 212, 0.4); }
+.tile-2048[data-v='8'] { background: rgba(139, 92, 246, 0.32); color: #ddd6fe; border-color: rgba(139, 92, 246, 0.5); }
+.tile-2048[data-v='16'] { background: rgba(168, 85, 247, 0.42); color: #f3e8ff; border-color: rgba(168, 85, 247, 0.6); }
+.tile-2048[data-v='32'] { background: rgba(236, 72, 153, 0.42); color: #fce7f3; border-color: rgba(236, 72, 153, 0.6); }
+.tile-2048[data-v='64'] { background: rgba(244, 63, 94, 0.48); color: #ffe4e6; border-color: rgba(244, 63, 94, 0.65); }
+.tile-2048[data-v='128'],
+.tile-2048[data-v='256'],
+.tile-2048[data-v='512'],
+.tile-2048[data-v='1024'],
+.tile-2048[data-v='2048'] {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: var(--shadow-glow-purple);
+}
+
+.dpad-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  gap: 6px;
+}
+
+.dpad-btn {
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  display: grid;
+  place-items: center;
+}
+
+.dpad-btn:hover {
+  border-color: var(--border-strong);
+  background: #1d2647;
+}

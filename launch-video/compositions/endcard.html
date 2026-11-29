@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #070913;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #ec-claim {
+      position: absolute;
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-align: center;
+      max-width: 1400px;
+      line-height: 1.2;
+    }
+    #ec-lockup {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+    .ec-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    #ec-mark {
+      width: 108px;
+      height: 108px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 54px;
+      font-weight: 900;
+    }
+    #ec-wordmark {
+      font-size: 88px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    #ec-cta {
+      padding: 18px 36px;
+      border-radius: 14px;
+      background: #131a33;
+      border: 2px solid #06b6d4;
+      color: #67e8f9;
+      font-size: 32px;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <h1 id="ec-claim" class="clip" data-start="0" data-duration="2.1" data-var-text="claimLine">
+      Your AI is coding. Your brain doesn’t have to wait.
+    </h1>
+
+    <div id="ec-lockup" class="clip" data-start="2.0" data-duration="3.0">
+      <div class="ec-brand-row">
+        <div id="ec-mark">AA</div>
+        <div id="ec-wordmark" data-var-text="productName">Agent Arcade</div>
+      </div>
+      <div id="ec-cta">VS Code + Antigravity IDE</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#ec-claim', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, 0);
+    tl.to('#ec-claim', { opacity: 0, duration: 0.25 }, 1.85);
+    tl.fromTo('#ec-mark', { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(1.6)' }, 2.05);
+    tl.fromTo('#ec-wordmark', { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, 2.15);
+    tl.fromTo('#ec-cta', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, 2.3);
+    window.__timelines['endcard'] = tl;
+  </script>
+</template>

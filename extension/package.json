@@ -1,0 +1,85 @@
+{
+  "name": "agent-arcade",
+  "displayName": "Agent Arcade",
+  "description": "IDE Gaming & Matiks-inspired Brain Training that automatically pops in when your AI agent is thinking and dismisses when results arrive.",
+  "version": "0.1.0",
+  "publisher": "agent-arcade",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentArcade.open",
+        "title": "Agent Arcade: Open Arcade",
+        "icon": "$(game)"
+      },
+      {
+        "command": "agentArcade.agentStarted",
+        "title": "Agent Arcade: Signal Agent Thinking (Pop In)"
+      },
+      {
+        "command": "agentArcade.agentCompleted",
+        "title": "Agent Arcade: Signal Agent Completed (Dismiss)"
+      },
+      {
+        "command": "agentArcade.toggleSimulator",
+        "title": "Agent Arcade: Toggle Simulated Agent"
+      }
+    ],
+    "configuration": {
+      "title": "Agent Arcade",
+      "properties": {
+        "agentArcade.autoPopupOnThinking": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically pop in Agent Arcade when an AI agent starts thinking."
+        },
+        "agentArcade.autoDismissOnResults": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically dismiss Agent Arcade when the AI agent finishes and results are ready."
+        },
+        "agentArcade.dismissDelayMs": {
+          "type": "number",
+          "default": 1200,
+          "minimum": 0,
+          "maximum": 5000,
+          "description": "Grace delay (ms) before dismissing Agent Arcade after results arrive, so your current game state is cleanly saved."
+        },
+        "agentArcade.preserveEditorFocus": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keep focus in the active code editor when Agent Arcade pops in."
+        },
+        "agentArcade.watchTerminalActivity": {
+          "type": "boolean",
+          "default": true,
+          "description": "Detect long-running agent CLI commands or VS Code tasks as agent thinking."
+        },
+        "agentArcade.stateFilePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional custom path to a JSON state file watched for { state: 'working' | 'completed' | 'waiting' }."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "typecheck": "tsc -p ./ --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.7.2"
+  }
+}
