@@ -156,19 +156,16 @@ export function App() {
 
   return (
     <div className="arcade-shell">
-      {/* Header */}
+      {/* Compact Top Bar */}
       <header className="app-header">
         <div className="brand-group">
           <div className="brand-mark" aria-hidden="true">
-            <Gamepad2 size={22} />
+            <Gamepad2 size={17} />
           </div>
-          <div>
-            <h1 className="brand-title">
-              Agent Arcade
-              <span className="brand-badge">{inVsCode ? 'VS Code' : 'Preview'}</span>
-            </h1>
-            <p className="brand-greeting">Ready for a quick break?</p>
-          </div>
+          <h1 className="brand-title">
+            Agent Arcade
+            <span className="brand-badge">{inVsCode ? 'Extension' : 'Web'}</span>
+          </h1>
         </div>
 
         <div className="header-stats">
@@ -180,21 +177,20 @@ export function App() {
           </div>
 
           <div className="stat-pill tabular">
-            <Trophy size={15} color="#a78bfa" />
+            <Trophy size={13} color="#a5b4fc" />
             <span>{progress.xp}</span>
             <span className="label">XP</span>
           </div>
 
           <div className="stat-pill tabular" title="Competitive Brain Rating">
-            <Brain size={15} color="#06b6d4" />
+            <Brain size={13} color="#38bdf8" />
             <span>{progress.brainRating}</span>
             <span className="label">ELO</span>
           </div>
 
           <div className="stat-pill tabular">
-            <Flame size={15} color="#f59e0b" />
+            <Flame size={13} color="#eab308" />
             <span>{progress.streakDays}d</span>
-            <span className="label">Streak</span>
           </div>
 
           <button
@@ -203,56 +199,49 @@ export function App() {
             aria-label="Open settings"
             onClick={() => setSettingsOpen(true)}
           >
-            <Settings size={18} />
+            <Settings size={15} />
           </button>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="hero-card" aria-label="Agent status and introduction">
-        <div className="hero-copy">
-          <h2>Your AI is coding. Your brain doesn&apos;t have to wait.</h2>
-          <p>
-            Take a quick challenge while your agent does the heavy lifting. Designed to pop in
-            while the agent thinks and auto-dismiss the moment your results arrive.
-          </p>
-        </div>
-
-        <div className="agent-panel">
+      {/* Compact IDE Status Strip */}
+      <section className="agent-bar" aria-label="Agent activity status">
+        <div className="agent-status-left">
           <div className="agent-status-pill" data-status={agent.status} role="status" aria-live="polite">
             <span className="pulse-dot" aria-hidden="true" />
             <span>
               {agent.status === 'working'
                 ? 'Agent working'
                 : agent.status === 'completed'
-                  ? 'Task completed'
-                  : 'Waiting for agent'}
+                  ? 'Results ready'
+                  : 'Agent idle'}
             </span>
           </div>
+          <span className="agent-task-hint">{agent.taskLabel}</span>
+        </div>
 
-          <div className="agent-sim-controls" aria-label="Simulate agent state">
-            <button
-              type="button"
-              className={`sim-btn ${agent.status === 'working' ? 'active' : ''}`}
-              onClick={() => simulateAgent('working')}
-            >
-              Simulate Thinking
-            </button>
-            <button
-              type="button"
-              className={`sim-btn ${agent.status === 'completed' ? 'active' : ''}`}
-              onClick={() => simulateAgent('completed')}
-            >
-              Simulate Results
-            </button>
-            <button
-              type="button"
-              className={`sim-btn ${agent.status === 'waiting' ? 'active' : ''}`}
-              onClick={() => simulateAgent('waiting')}
-            >
-              Idle
-            </button>
-          </div>
+        <div className="agent-sim-controls" aria-label="Simulate agent state">
+          <button
+            type="button"
+            className={`sim-btn ${agent.status === 'working' ? 'active' : ''}`}
+            onClick={() => simulateAgent('working')}
+          >
+            Think
+          </button>
+          <button
+            type="button"
+            className={`sim-btn ${agent.status === 'completed' ? 'active' : ''}`}
+            onClick={() => simulateAgent('completed')}
+          >
+            Done
+          </button>
+          <button
+            type="button"
+            className={`sim-btn ${agent.status === 'waiting' ? 'active' : ''}`}
+            onClick={() => simulateAgent('waiting')}
+          >
+            Idle
+          </button>
         </div>
       </section>
 
@@ -401,7 +390,7 @@ export function App() {
             style={{ marginTop: 18 }}
           >
             <div className="games-grid">
-              {visibleGames.map((game) => {
+              {visibleGames.map((game, idx) => {
                 const stats = progress.statsByGame[game.id];
                 return (
                   <button
@@ -413,25 +402,29 @@ export function App() {
                       setPaused(false);
                     }}
                   >
-                    <div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                       <div className="game-card-top">
-                        <div className="game-icon-box" data-accent={game.accent}>
-                          <GameIcon id={game.id} />
+                        <div className="game-card-head">
+                          <div className="game-icon-box" data-accent={game.accent}>
+                            <GameIcon id={game.id} />
+                          </div>
+                          <div>
+                            <h3>{game.title}</h3>
+                            <span className="game-card-cat">{game.category}</span>
+                          </div>
                         </div>
-                        {game.featured && <span className="featured-tag">Brain</span>}
+                        <kbd className="kbd-hint">{idx + 1}</kbd>
                       </div>
-
-                      <h3 style={{ marginTop: 14 }}>{game.title}</h3>
                       <p>{game.tagline}</p>
                     </div>
 
                     <div className="game-card-meta">
                       <span>
-                        {game.avgDuration} • {game.difficulty}
-                        {stats?.highScore ? ` • Best ${stats.highScore}` : ''}
+                        {game.avgDuration} · {game.difficulty}
+                        {stats?.highScore ? ` · Best ${stats.highScore}` : ''}
                       </span>
                       <span className="play-cta">
-                        Play <Play size={13} />
+                        Launch <Play size={12} />
                       </span>
                     </div>
                   </button>
