@@ -2,7 +2,7 @@
 
 **Your AI is coding. Your brain doesn't have to wait.**
 
-Agent Arcade is a modular IDE gaming & Matiks-inspired brain-training experience built with React, TypeScript, Vite, HTML Canvas, and a VS Code Extension host that **automatically pops in when your AI agent is thinking and auto-dismisses when results arrive**.
+Agent Arcade is a modular IDE gaming & brain-training experience built with React, TypeScript, Vite, HTML Canvas, and a VS Code Extension host that **automatically pops in when your AI agent is thinking and auto-dismisses when results arrive**.
 
 ## Architecture
 

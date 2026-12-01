@@ -1,7 +1,7 @@
 {
   "name": "agent-arcade",
   "displayName": "Agent Arcade",
-  "description": "IDE Gaming & Matiks-inspired Brain Training that automatically pops in when your AI agent is thinking and dismisses when results arrive.",
+  "description": "IDE Gaming & Brain Training that automatically pops in when your AI agent is thinking and dismisses when results arrive.",
   "version": "0.1.0",
   "publisher": "agent-arcade",
   "engines": {

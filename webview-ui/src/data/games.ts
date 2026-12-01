@@ -1,7 +1,7 @@
 import type { GameMeta } from '../types';
 
 export const GAMES: GameMeta[] = [
-  // BRAIN MODE (Matiks-inspired)
+  // BRAIN MODE
   {
     id: 'speed-math',
     mode: 'brain',
@@ -12,7 +12,7 @@ export const GAMES: GameMeta[] = [
     difficulty: 'Adaptive',
     accent: 'purple',
     controlsHint: 'Type digits + Enter or tap keypad',
-    matiksInspired: true,
+    featured: true,
   },
   {
     id: 'math-maze',
@@ -24,7 +24,7 @@ export const GAMES: GameMeta[] = [
     difficulty: 'Adaptive',
     accent: 'cyan',
     controlsHint: 'Click adjacent tiles or use Arrow keys',
-    matiksInspired: true,
+    featured: true,
   },
   {
     id: 'cross-math',
@@ -36,7 +36,7 @@ export const GAMES: GameMeta[] = [
     difficulty: 'Chill',
     accent: 'blue',
     controlsHint: 'Select a slot, then pick a number tile',
-    matiksInspired: true,
+    featured: true,
   },
   {
     id: 'mindsnap',
@@ -48,7 +48,7 @@ export const GAMES: GameMeta[] = [
     difficulty: 'Intense',
     accent: 'emerald',
     controlsHint: 'Click cells to recall the flashed pattern',
-    matiksInspired: true,
+    featured: true,
   },
   // ARCADE MODE
   {

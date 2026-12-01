@@ -5,10 +5,10 @@ Assumptions: ~30 s · 1920×1080 (16:9) @ 30 fps · Music + UI/game SFX (free lo
 ---
 
 ## Option A (Recommended): **The Split-Screen Relief**
-*Recommended because every developer recognizes the 40-second AI wait, and the object-to-object flow shows the exact auto-popup → Matiks play → "Your AI finished thinking!" loop in real UI.*
+*Recommended because every developer recognizes the 40-second AI wait, and the object-to-object flow shows the exact auto-popup → Brain Mode play → "Your AI finished thinking!" loop in real UI.*
 
 - **Device & Form:** *A moment in someone's day* × *Object-to-object chain* (VS Code editor → Copilot thinking → Agent Arcade pops in → Speed Math Duel → "Your AI finished thinking!" modal → back to code).
-- **What the viewer sees & feels:** A developer sends a Copilot prompt in VS Code; instead of alt-tabbing to doomscroll, Agent Arcade slides open right beside the editor, turning dead wait time into a crisp 45-second Matiks blitz before snapping back the instant results arrive.
+- **What the viewer sees & feels:** A developer sends a Copilot prompt in VS Code; instead of alt-tabbing to doomscroll, Agent Arcade slides open right beside the editor, turning dead wait time into a crisp 45-second mental math blitz before snapping back the instant results arrive.
 - **First 2 seconds:** A real VS Code editor with Copilot Chat spinning `"Thinking…"` while a phone/tab distraction hovers nearby — then a crisp split-pane snaps open from the status bar.
 - **Beats:** `Hook (Copilot spinning, 0–3 s) → Tension (doomscroll temptation, 3–6 s) → Reveal ("Agent Arcade" title, 6–9 s) → Proof (Speed Math Duel + Math Maze + Neon Snake in real UI, 9–21 s) → Payoff ("Your AI finished thinking!" popup → "Go to Results" click, 21–26 s) → Claim ("Your AI is coding. Your brain doesn't have to wait", 26–28 s) → End card (28–30 s)`
 - **Look:** Deep navy IDE chrome (`#070913`) contrasting with crisp electric cyan (`#06b6d4`) and purple (`#8b5cf6`) game boards, Inter + JetBrains Mono `tabular-nums`.

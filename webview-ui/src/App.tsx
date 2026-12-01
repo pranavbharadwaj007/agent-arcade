@@ -185,7 +185,7 @@ export function App() {
             <span className="label">XP</span>
           </div>
 
-          <div className="stat-pill tabular" title="Matiks-inspired Brain Rating">
+          <div className="stat-pill tabular" title="Competitive Brain Rating">
             <Brain size={15} color="#06b6d4" />
             <span>{progress.brainRating}</span>
             <span className="label">ELO</span>
@@ -292,7 +292,7 @@ export function App() {
                 <ArrowLeft size={15} /> Lobby
               </button>
               <h2>{activeGame.title}</h2>
-              {activeGame.matiksInspired && <span className="matiks-tag">Matiks Style</span>}
+              {activeGame.featured && <span className="featured-tag">Brain Mode</span>}
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -390,7 +390,7 @@ export function App() {
             </div>
             <span className="mode-subtitle">
               {activeTab === 'brain'
-                ? 'Matiks-inspired mental math, pathfinding & working memory drills'
+                ? 'High-speed mental math, pathfinding & working memory drills'
                 : 'Lightweight, interruptible 60fps Canvas & tactical mini-games'}
             </span>
           </div>
@@ -418,7 +418,7 @@ export function App() {
                         <div className="game-icon-box" data-accent={game.accent}>
                           <GameIcon id={game.id} />
                         </div>
-                        {game.matiksInspired && <span className="matiks-tag">Matiks</span>}
+                        {game.featured && <span className="featured-tag">Brain</span>}
                       </div>
 
                       <h3 style={{ marginTop: 14 }}>{game.title}</h3>

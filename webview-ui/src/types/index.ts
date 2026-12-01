@@ -35,7 +35,7 @@ export interface GameMeta {
   difficulty: 'Chill' | 'Adaptive' | 'Intense';
   accent: 'cyan' | 'purple' | 'blue' | 'emerald';
   controlsHint: string;
-  matiksInspired?: boolean;
+  featured?: boolean;
 }
 
 export interface GameStats {
@@ -48,7 +48,7 @@ export interface PlayerProgress {
   xp: number;
   streakDays: number;
   lastPlayedDate: string | null;
-  brainRating: number; // Matiks-style ELO starting at 1200
+  brainRating: number; // Competitive ELO starting at 1200
   totalSessions: number;
   statsByGame: Record<string, GameStats>;
 }
