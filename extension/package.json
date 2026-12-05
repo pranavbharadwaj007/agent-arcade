@@ -1,9 +1,9 @@
 {
-  "name": "agent-arcade",
-  "displayName": "Agent Arcade",
+  "name": "whileplay",
+  "displayName": "WhilePlay",
   "description": "IDE Gaming & Brain Training that automatically pops in when your AI agent is thinking and dismisses when results arrive.",
   "version": "0.1.0",
-  "publisher": "agent-arcade",
+  "publisher": "whileplay",
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -18,46 +18,46 @@
     "commands": [
       {
         "command": "agentArcade.open",
-        "title": "Agent Arcade: Open Arcade",
+        "title": "WhilePlay: Open WhilePlay",
         "icon": "$(game)"
       },
       {
         "command": "agentArcade.agentStarted",
-        "title": "Agent Arcade: Signal Agent Thinking (Pop In)"
+        "title": "WhilePlay: Signal Agent Thinking (Pop In)"
       },
       {
         "command": "agentArcade.agentCompleted",
-        "title": "Agent Arcade: Signal Agent Completed (Dismiss)"
+        "title": "WhilePlay: Signal Agent Completed (Dismiss)"
       },
       {
         "command": "agentArcade.toggleSimulator",
-        "title": "Agent Arcade: Toggle Simulated Agent"
+        "title": "WhilePlay: Toggle Simulated Agent"
       }
     ],
     "configuration": {
-      "title": "Agent Arcade",
+      "title": "WhilePlay",
       "properties": {
         "agentArcade.autoPopupOnThinking": {
           "type": "boolean",
           "default": true,
-          "description": "Automatically pop in Agent Arcade when an AI agent starts thinking."
+          "description": "Automatically pop in WhilePlay when an AI agent starts thinking."
         },
         "agentArcade.autoDismissOnResults": {
           "type": "boolean",
           "default": true,
-          "description": "Automatically dismiss Agent Arcade when the AI agent finishes and results are ready."
+          "description": "Automatically dismiss WhilePlay when the AI agent finishes and results are ready."
         },
         "agentArcade.dismissDelayMs": {
           "type": "number",
           "default": 1200,
           "minimum": 0,
           "maximum": 5000,
-          "description": "Grace delay (ms) before dismissing Agent Arcade after results arrive, so your current game state is cleanly saved."
+          "description": "Grace delay (ms) before dismissing WhilePlay after results arrive, so your current game state is cleanly saved."
         },
         "agentArcade.preserveEditorFocus": {
           "type": "boolean",
           "default": false,
-          "description": "Keep focus in the active code editor when Agent Arcade pops in."
+          "description": "Keep focus in the active code editor when WhilePlay pops in."
         },
         "agentArcade.watchTerminalActivity": {
           "type": "boolean",

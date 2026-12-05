@@ -8,18 +8,18 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const statusBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
   statusBar.command = 'agentArcade.open';
-  statusBar.text = '$(game) Agent Arcade';
-  statusBar.tooltip = 'Open Agent Arcade (auto-pops when agent is thinking)';
+  statusBar.text = '$(game) WhilePlay';
+  statusBar.tooltip = 'Open WhilePlay (auto-pops when agent is thinking)';
   statusBar.show();
   context.subscriptions.push(statusBar);
 
   watcher.onDidChangeState((evt) => {
     if (evt.status === 'working') {
-      statusBar.text = '$(sync~spin) Agent Thinking • Arcade';
+      statusBar.text = '$(sync~spin) Agent Thinking • WhilePlay';
     } else if (evt.status === 'completed') {
       statusBar.text = '$(check) Results Ready';
     } else {
-      statusBar.text = '$(game) Agent Arcade';
+      statusBar.text = '$(game) WhilePlay';
     }
     ArcadePanel.handleAgentEvent(context, evt);
   });

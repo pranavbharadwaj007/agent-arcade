@@ -48,7 +48,7 @@ export class ArcadePanel {
     const distPath = vscode.Uri.file(path.join(context.extensionPath, '..', 'webview-ui', 'dist'));
     const panel = vscode.window.createWebviewPanel(
       'agentArcade',
-      'Agent Arcade',
+      'WhilePlay',
       { viewColumn: vscode.ViewColumn.Beside, preserveFocus },
       {
         enableScripts: true,
@@ -125,7 +125,7 @@ export class ArcadePanel {
 
     if (!fs.existsSync(indexPath)) {
       return `<!DOCTYPE html><html><body style="font-family:sans-serif;padding:24px;color:#e2e8f0;background:#070913">
-        <h2>Agent Arcade UI not built</h2>
+        <h2>WhilePlay UI not built</h2>
         <p>Run <code>npm run build:webview</code> in the project root first.</p>
       </body></html>`;
     }
