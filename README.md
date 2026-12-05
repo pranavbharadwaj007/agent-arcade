@@ -1,8 +1,8 @@
-# WhilePlay
+# AgentRecess
 
 **Your AI is coding. Your brain doesn't have to wait.**
 
-WhilePlay is a modular IDE gaming & brain-training experience built with React, TypeScript, Vite, HTML Canvas, and a VS Code Extension host that **automatically pops in when your AI agent is thinking and auto-dismisses when results arrive**.
+AgentRecess is a modular IDE gaming & brain-training experience built with React, TypeScript, Vite, HTML Canvas, and a VS Code Extension host that **automatically pops in when your AI agent is thinking and auto-dismisses when results arrive**.
 
 ## Architecture
 
@@ -28,4 +28,4 @@ npm run dev
 3. **Auto-Popup Triggers**:
    - **State file hook**: Write `{"state":"working","task":"Refactoring"}` to `~/.agent-arcade/state.json` (or `.agent-arcade-state.json` in your workspace) to pop in, and `{"state":"completed"}` to pause, save, and auto-dismiss.
    - **VS Code Tasks**: Long-running VS Code tasks automatically trigger the pop-in/dismiss lifecycle when `agentArcade.watchTerminalActivity` is enabled.
-   - **Commands / URI**: `WhilePlay: Signal Agent Thinking (Pop In)` / `vscode://whileplay.whileplay/start` and `/complete`.
+   - **Commands / URI**: `AgentRecess: Signal Agent Thinking (Pop In)` / `vscode://agentrecess.agentrecess/start` and `/complete`.

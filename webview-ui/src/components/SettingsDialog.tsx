@@ -45,7 +45,7 @@ export function SettingsDialog({
       {...({ closedby: 'any' } as Record<string, string>)}
     >
       <div className="dialog-head">
-        <h1 id="settings-title">WhilePlay Settings</h1>
+        <h1 id="settings-title">AgentRecess Settings</h1>
         <button
           type="button"
           className="icon-btn"
@@ -60,7 +60,7 @@ export function SettingsDialog({
         <label className="setting-row">
           <div>
             <h4>Auto-Pop In When Agent Thinks</h4>
-            <p>Automatically open WhilePlay when your AI agent starts working.</p>
+            <p>Automatically open AgentRecess when your AI agent starts working.</p>
           </div>
           <input
             type="checkbox"
@@ -72,7 +72,7 @@ export function SettingsDialog({
         <label className="setting-row">
           <div>
             <h4>Auto-Dismiss When Results Arrive</h4>
-            <p>Pause &amp; save your game, then hide WhilePlay when the agent completes.</p>
+            <p>Pause &amp; save your game, then hide AgentRecess when the agent completes.</p>
           </div>
           <input
             type="checkbox"

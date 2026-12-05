@@ -163,7 +163,7 @@ export function App() {
             <Gamepad2 size={17} />
           </div>
           <h1 className="brand-title">
-            WhilePlay
+            AgentRecess
             <span className="brand-badge">{inVsCode ? 'Extension' : 'Web'}</span>
           </h1>
         </div>
